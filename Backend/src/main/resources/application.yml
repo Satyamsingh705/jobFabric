@@ -1,0 +1,38 @@
+server:
+  port: ${PORT:8081}
+
+spring:
+  datasource:
+    url: jdbc:postgresql://aws-1-ap-south-1.pooler.supabase.com:5432/postgres?sslmode=require
+    username: postgres.ewhcjzuhonwwsagpdxwg
+    password: Sat@7050717890  # <-- replace with your actual Supabase password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update   # use "validate" or "none" in production
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  admin:
+    initial-email: ${ADMIN_INITIAL_EMAIL:satyam705071@gmail.com}
+  jwt:
+    secret: ${JWT_SECRET:abcdefghijklmnopqrstuvwxyz1234567890abcdef}   # at least 32 chars
+    issuer: jobfabric
+    access-token-minutes: 60
+  cookie:
+    name: access_token
+    secure: false
+    same-site: Lax
+  cors:
+    allowed-origins: http://localhost:5173
